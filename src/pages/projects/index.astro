@@ -13,9 +13,7 @@ const projects = (await getCollection("projects"))
 <PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <div class="animate font-semibold text-black dark:text-white">
-        Projects
-      </div>
+      <h1 class="page-title">Projects</h1>
       <ul class="animate flex flex-col gap-4">
         {
           projects.map((project) => (
@@ -25,6 +23,15 @@ const projects = (await getCollection("projects"))
           ))
         }
       </ul>
+      <section aria-labelledby="side-projects" class="space-y-3">
+        <h2 id="side-projects" class="text-xl font-semibold">Side projects</h2>
+        <ul class="space-y-4">
+          <li><a href="https://github.com/khushit-shah/gater-frontend">GateR</a> · browse and save GATE CSE questions.</li>
+          <li id="writeit">
+            <a href="https://github.com/khushit-shah/WriteIt.js">WriteIt.js</a> · a typing effect configured with HTML attributes.
+          </li>
+        </ul>
+      </section>
     </div>
   </Container>
 </PageLayout>

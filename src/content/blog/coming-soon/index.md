@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Blog coming soon"
 description: "I will add blog posts soon, including project stories and write-ups."
 date: "Jul 10 2026"

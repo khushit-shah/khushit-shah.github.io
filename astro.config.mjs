@@ -11,8 +11,8 @@ const isUserPagesRepo = repo === `${owner}.github.io`;
 export default defineConfig({
   site: process.env.SITE_URL ?? (
     isGithubPages && repo && owner
-      ? (isUserPagesRepo ? `https://${owner}.github.io` : `https://${owner}.github.io/${repo}`)
-      : "https://astro-nano-demo.vercel.app"
+      ? (isUserPagesRepo ? "https://khushitshah.com" : `https://${owner}.github.io/${repo}`)
+      : "https://khushitshah.com"
   ),
   base: process.env.BASE_PATH ?? (
     isGithubPages && repo && !isUserPagesRepo

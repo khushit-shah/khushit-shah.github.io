@@ -1,64 +1,34 @@
-![Astro Nano](_astro_nano.png)
+# Portfolio refresh
 
-Astro Nano is a static, minimalist, lightweight, lightning fast portfolio and blog theme.
+Khushit Shah's personal website. Astro builds the static output; GitHub Actions deploys `release` to GitHub Pages. The existing workflow and Pages domain settings are unchanged.
 
-Built with Astro, Tailwind and Typescript, an no frameworks.
+## Develop
 
-It was designed as an even more minimal theme than my popular theme [Astro Sphere](https://github.com/markhorn-dev/astro-sphere)
+```sh
+npm ci
+npm run dev
+npm run build
+```
 
-## 🚀 Deploy your own
+GitHub Pages publishes from the existing Actions workflow, not from a checked-in `dist/` directory. The build uses the custom domain for canonical URLs, RSS and the sitemap.
 
-[![Deploy with Vercel](_deploy_vercel.svg)](https://vercel.com/new/clone?repository-url=https://github.com/markhorn-dev/astro-nano)  [![Deploy with Netlify](_deploy_netlify.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/markhorn-dev/astro-nano)
+## Update the résumé
 
-## 📋 Features
+Edit the original LaTeX source at `data/resume.tex`, then build and copy the PDF:
 
-- ✅ 100/100 Lighthouse performance
-- ✅ Responsive
-- ✅ Accessible
-- ✅ SEO-friendly
-- ✅ Typesafe
-- ✅ Minimal style
-- ✅ Light/Dark Theme
-- ✅ Animated UI
-- ✅ Tailwind styling
-- ✅ Auto generated sitemap
-- ✅ Auto generated RSS Feed
-- ✅ Markdown support
-- ✅ MDX Support (components in your markdown)
+```sh
+tectonic -o data data/resume.tex
+cp data/resume.pdf public/resume.pdf
+pdftotext -layout public/resume.pdf data/resume.txt
+```
 
-## 💯 Lighthouse score
-![Astro Nano Lighthouse Score](_lighthouse.png)
+## Writing
 
-## 🕊️ Lightweight
-No frameworks or added bulk
+See [how to draft and publish a note](docs/writing.md).
 
-## ⚡︎ Fast
-Rendered in ~40ms on localhost
+## Content
 
-## 📄 Configuration
-
-The blog posts on the demo serve as the documentation and configuration.
-
-## 💻 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-Replace npm with your package manager of choice. `npm`, `pnpm`, `yarn`, `bun`, etc
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run dev:network`     | Starts local dev server on local network         |
-| `npm run sync`            | Generates TypeScript types for all Astro modules.|
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run preview:network` | Preview build on local network                   |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-| `npm run lint`            | Run ESLint                                       |
-| `npm run lint:fix`        | Auto-fix ESLint issues                           |
-
-## 🏛️ License
-
-MIT
+- `src/pages/index.astro`: homepage and selected work.
+- `src/content/blog/`: technical notes. Demo posts are retained as drafts.
+- `src/content/work/` and `src/content/projects/`: experience and project details.
+- `src/styles/portfolio.css`: portfolio styling, responsive layout and theme.

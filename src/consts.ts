@@ -11,15 +11,15 @@ export const SITE: Site = {
 export const GA_MEASUREMENT_ID = "G-GDNQ0TEDQV";
 
 export const HOME: Metadata = {
-  TITLE: "Home",
+  TITLE: "Khushit Shah",
   DESCRIPTION:
     "Khushit Shah is a systems engineer focused on virtualization, kernel work, compilers, and performance.",
 };
 
 export const BLOG: Metadata = {
-  TITLE: "Blog",
+  TITLE: "Writing",
   DESCRIPTION:
-    "A single placeholder post for upcoming project stories and write-ups.",
+    "Technical notes on virtualization, Linux, and systems engineering.",
 };
 
 export const WORK: Metadata = {

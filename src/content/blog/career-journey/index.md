@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Career Journey"
 description: "Reflections on a career path"
 date: "2022-01-10"

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Deploying to Vercel"
 description: "Deployment notes and tips for Vercel"
 date: "2025-11-05"

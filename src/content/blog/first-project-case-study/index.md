@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "First Project Case Study"
 description: "Case study of an early project"
 date: "2019-05-22"

@@ -18,34 +18,53 @@ const work = await Promise.all(
 
 <PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
   <Container>
-    <div class="space-y-10">
-      <div class="animate font-semibold text-black dark:text-white">
-        Work
-      </div>
-      <ul class="flex flex-col space-y-4">
-        { 
-          work.map(entry => (
-            <li class="animate">
-              <div class="text-sm opacity-75">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
-              <div class="font-semibold text-black dark:text-white">
-                {entry.data.company}
-              </div>
-              <div class="text-sm opacity-75">
-                {entry.data.role}
-              </div>
-              <article>
-                <entry.Content />
-              </article>
-            </li>
-          ))
-        }
+    <div class="work-page">
+      <h1 class="page-title">Work</h1>
+      <p class="work-intro">See <a href="/upstream/">upstream contributions</a> for merged commits and proposals.</p>
+      <ul class="work-entries">
+        {work.map((entry, index) => (
+          <li class="work-entry">
+            <section aria-labelledby={`work-entry-${index}`}>
+              <h2 id={`work-entry-${index}`}>{entry.data.company}</h2>
+              <p class="work-meta">
+                <span>{entry.data.role}</span>
+                <span class="work-dates">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</span>
+              </p>
+              <article class="work-body"><entry.Content /></article>
+            </section>
+          </li>
+        ))}
       </ul>
-<!-- 
-      <ul class="animate flex flex-col gap-4">
-
-      </ul> -->
     </div>
   </Container>
 </PageLayout>
+
+<style>
+  .work-intro { margin: .65rem 0 1.75rem; }
+  .work-entries { margin: 0; padding: 0; list-style: none; }
+  .work-entry + .work-entry {
+    margin-top: 1.65rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .15rem 1rem;
+    margin-top: .18rem;
+    color: var(--muted);
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+  .work-dates { white-space: nowrap; }
+  .work-body { margin-top: .85rem; }
+  .work-body :global(p) { margin-block: 0 .6rem; }
+  .work-body :global(ul) { margin-block: .5rem 0; }
+  .work-body :global(li) { margin-block: .28rem; }
+  .work-body :global(ul > li::marker) { color: var(--muted); }
+  .work-body :global(> :last-child) { margin-bottom: 0; }
+  @media (max-width: 480px) {
+    .work-meta { flex-direction: column; }
+  }
+</style>

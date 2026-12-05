@@ -1,0 +1,33 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+---
+<PageLayout title="Upstream contributions" description="Merged Linux kernel commits and QEMU proposals by Khushit Shah.">
+  <div class="reading space-y-8">
+    <h1 class="page-title">Upstream contributions</h1>
+    <section aria-labelledby="merged-heading" class="space-y-3">
+      <h2 id="merged-heading">Merged commits</h2>
+      <ul class="space-y-4">
+        <li>
+          <a href="https://github.com/torvalds/linux/commit/5541432e09dc2031978188f3e8a00b9fc78cf097">arm64: errata: pass REVIDR when matching target implementation CPUs</a>
+          <p class="quiet">Linux · <code>5541432</code></p>
+          <p>Corrects the register used to check which CPU revisions are affected by an Arm64 erratum.</p>
+        </li>
+        <li>
+          <a href="https://github.com/torvalds/linux/commit/6517dfbcc918f970a928d9dc17586904bac06893">KVM: x86: Add x2APIC features to control EOI broadcast suppression</a>
+          <p class="quiet">Linux · <code>6517dfb</code></p>
+          <p>Lets userspace explicitly control EOI broadcast suppression with a split interrupt controller while preserving the legacy default. Co-developed with Sean Christopherson.</p>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="proposal-heading" class="space-y-3">
+      <h2 id="proposal-heading">Proposals</h2>
+      <ul class="space-y-4">
+        <li>
+          <a href="https://www.mail-archive.com/qemu-devel%40nongnu.org/msg1228182.html">Named CPU models for Arm64 on KVM</a>
+          <p class="quiet">QEMU · RFC v4</p>
+          <p>Proposes versioned CPU models and QMP introspection so a VM can keep a stable guest-visible CPU when moving between compatible Arm64 hosts.</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</PageLayout>

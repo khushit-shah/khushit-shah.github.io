@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Year in Review"
 description: "Highlights from the year"
 date: "2020-12-01"

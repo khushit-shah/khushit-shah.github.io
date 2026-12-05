@@ -1,171 +1,34 @@
 ---
-import { getCollection } from "astro:content";
-import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
-import ArrowCard from "@components/ArrowCard.astro";
-import Link from "@components/Link.astro";
-import { dateRange } from "@lib/utils";
-import { SITE, HOME, SOCIALS } from "@consts";
-
-const blog = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_POSTS_ON_HOMEPAGE);
-
-const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_PROJECTS_ON_HOMEPAGE);
-
-const allwork = (await getCollection("work"))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf())
-  .slice(0,SITE.NUM_WORKS_ON_HOMEPAGE);
-
-const work = await Promise.all(
-  allwork.map(async (item) => {
-    const { Content } = await item.render();
-    return { ...item, Content };
-  })
-);
-
+import NoteList from "@components/NoteList.astro";
+import { SITE } from "@consts";
 ---
-
-<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <Container>
-    <div class="space-y-16">
-      <section class="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
-        <div class="animate shrink-0 self-center lg:self-auto">
-          <img
-            src="/portrait.jpg"
-            alt="Khushit Shah portrait"
-            class="size-32 rounded-full object-cover ring-1 ring-black/10 shadow-[0_18px_60px_-40px_rgba(0,0,0,0.45)] dark:ring-white/10 dark:shadow-[0_18px_60px_-40px_rgba(0,0,0,0.8)] lg:size-40"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-        <article class="space-y-4 flex-1">
-          <h4 class="animate font-semibold text-black dark:text-white">
-            Hi, I'm Khushit <span class="text-xl">👋🏻</span>
-          </h4>
-          <p class="animate">
-            I build systems software across virtualization, kernel work, compiler infrastructure,
-            and performance analysis. Most recently I have been working on Linux and QEMU upstream
-            contributions at Nutanix.
-          </p>
-          <p class="animate">
-            Earlier work includes forward-buy modeling at Salesforce, GPU memory system research,
-            MLIR-based compiler work, static analysis, and CUDA optimization.
-          </p>
-          <p class="animate">
-            Reach out if you want to talk about kernel debugging, virtualization, compilers, or
-            performance engineering.
-          </p>
-          <div class="animate flex flex-wrap gap-3 pt-2">
-            <a href="/resume.pdf" download data-analytics="resume-download" class="inline-flex items-center rounded border border-black/15 px-4 py-2 text-sm font-medium text-black transition-colors duration-300 ease-in-out hover:bg-black/5 dark:border-white/20 dark:text-white dark:hover:bg-white/5">
-              Resume PDF
-            </a>
-          </div>
-        </article>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            {blog.length === 1 ? "Latest post" : "Latest posts"}
-          </h5>
-          <Link href="/blog">
-            See all posts
-          </Link>
-        </div>
-        <ul class="flex flex-col gap-4">
-          {blog.map(post => (
-            <li>
-              <ArrowCard entry={post} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Work Experience
-          </h5>
-          <Link href="/work">
-            See all work
-          </Link>
-        </div>
-        <ul class="flex flex-col space-y-4">
-          {work.map(entry => (
-            <li>
-              <div class="text-sm opacity-75">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
-              <div class="font-semibold text-black dark:text-white">
-                {entry.data.company}
-              </div>
-              <div class="text-sm opacity-75">
-                {entry.data.role}
-              </div>
-              <article>
-                <entry.Content />
-              </article>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Recent projects
-          </h5>
-          <Link href="/projects">
-            See all projects
-          </Link>
-        </div>
-        <ul class="flex flex-col gap-4">
-          {projects.map(project => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">
-          Let's Connect
-        </h5>
-        <article>
-          <p>
-            Reach out on social media or send an email.
-          </p>
-        </article>
-        <ul class="flex flex-wrap gap-2">
-          {SOCIALS.map(SOCIAL => (
-            <li class="flex gap-x-2 text-nowrap">
-              <Link href={SOCIAL.HREF} external aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
-                {SOCIAL.NAME}
-              </Link>
-              {"/"}
-            </li>
-          ))}
-          <li class="line-clamp-1">
-            <Link href={`mailto:${SITE.EMAIL}`} aria-label={`Email ${SITE.NAME}`}>
-              {SITE.EMAIL}
-            </Link>
-          </li>
-          <li>
-            {"/"}
-          </li>
-          <li class="line-clamp-1">
-            <Link href="mailto:khushits@iisc.ac.in" aria-label="Email Khushit Shah at IISc">
-              khushits@iisc.ac.in
-            </Link>
-          </li>
-        </ul>
-      </section>
-    </div>
-  </Container>
+<PageLayout title="" description="Khushit Shah's personal site. Notes on Linux, virtualization, and other things he is learning.">
+  <div class="reading page-home">
+    <h1>Khushit Shah</h1>
+    <p>I’m from Rajkot and live in Bengaluru. Outside work I play badminton, look at the night sky through a telescope, and build small games and tools.</p>
+    <p>I work on Linux KVM and QEMU at Nutanix. Before that, I studied computer science at IISc.</p>
+    <p class="home-links">
+      <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a>
+      <a href="https://github.com/khushit-shah">GitHub</a>
+      <a href="/resume.pdf" download>Résumé</a>
+    </p>
+    <section aria-labelledby="writing-heading">
+      <h2 id="writing-heading">Writing</h2>
+      <p>I’m starting this blog to keep track of what I learn while reading code, debugging, and running small experiments.</p>
+      <NoteList />
+    </section>
+    <section aria-labelledby="work-heading">
+      <h2 id="work-heading">Selected work</h2>
+      <ul class="text-list">
+        <li>
+          Arm64 live migration with named CPU models ·
+          <a href="https://pretalx.com/kvm-forum-2026/talk/ATSSVN/">KVM Forum 2026 talk</a> ·
+          <a href="https://www.mail-archive.com/qemu-devel%40nongnu.org/msg1228182.html">QEMU RFC</a>
+        </li>
+        <li><a href="https://github.com/torvalds/linux/commit/6517dfbcc918f970a928d9dc17586904bac06893">x2APIC EOI broadcast suppression</a> · merged Linux KVM patch</li>
+        <li><a href="https://doi.org/10.1109/ISCA66397.2026.00108">Observability-Aided GPU Memory Oversubscription</a> · ISCA 2026</li>
+      </ul>
+    </section>
+  </div>
 </PageLayout>

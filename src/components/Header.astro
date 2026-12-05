@@ -1,34 +1,73 @@
 ---
-import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
 import { SITE } from "@consts";
+const path = Astro.url.pathname;
+const links = [
+  { href: "/blog/", label: "Writing" },
+  { href: "/work/", label: "Work" },
+  { href: "/projects/", label: "Projects" },
+];
 ---
-
-<header>
-  <Container surface={false}>
-    <div class="flex flex-wrap gap-y-2 justify-between">
-      <Link href="/" underline={false}>
-        <div class="font-semibold">
-          {SITE.NAME}
-        </div>
-      </Link>
-      <nav class="flex gap-1">
-        <Link href="/blog">
-          blog
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/work">
-          work
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/projects">
-          projects
-        </Link>
-      </nav>
-    </div>
-  </Container>
+<header class="site-header">
+  <div class="site-nav reading">
+    <a class="site-wordmark" href="/" aria-label={SITE.NAME} aria-current={path === "/" ? "page" : undefined}>
+      <span class="wordmark-name" aria-hidden="true" data-name={SITE.NAME}>
+        <span data-animated-name writeit-char="" writeit-speed-fixed="30" writeit-no-blink>{SITE.NAME}</span>
+      </span>
+    </a>
+    <nav aria-label="Primary">
+      {links.map(item => <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>{item.label}</a>)}
+    </nav>
+  </div>
 </header>
+
+<script>
+  let pending = false;
+  let played = false;
+
+  async function animateName() {
+    const label = document.querySelector<HTMLElement>("[data-animated-name]");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!label || motion.matches) return;
+    label.dataset.cursor = "";
+    if (pending || played) return;
+
+    pending = true;
+    const name = label.textContent;
+    try {
+      const { playWriteIt } = await import("../lib/vendor/WriteIt.js");
+      if (!label.isConnected || motion.matches) return;
+      playWriteIt(label);
+      played = true;
+    } catch {
+      label.textContent = name;
+    } finally {
+      pending = false;
+    }
+  }
+
+  document.addEventListener("astro:page-load", animateName);
+  void animateName();
+</script>
+
+<style>
+  .wordmark-name { display: inline-grid; white-space: nowrap; }
+  .wordmark-name::before, .wordmark-name span { grid-area: 1 / 1; }
+  .wordmark-name::before { content: attr(data-name); visibility: hidden; padding-inline-end: .5em; }
+  [data-cursor]::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: .9em;
+    margin-inline-start: .22em;
+    vertical-align: -.06em;
+    background: currentColor;
+    animation: wordmark-blink 1.1s steps(1, end) infinite;
+  }
+  @keyframes wordmark-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-cursor]::after { display: none; animation: none; }
+  }
+</style>

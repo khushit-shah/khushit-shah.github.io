@@ -21,7 +21,7 @@
 \usepackage{xcolor}
 \usepackage{fontawesome5}
 
-\input{glyphtounicode}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\fi
 
 % -------------------- FONT OPTIONS --------------------
 % sans-serif
@@ -60,7 +60,7 @@
 }{\hspace{-.15in}}{0em}{}[\color{black}\vspace{-8pt}]
 
 % Ensure that generate pdf is machine readable/ATS parsable
-\pdfgentounicode=1
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
 
 % -------------------- CUSTOM COMMANDS --------------------
 \newcommand{\resumeItem}[1]{
@@ -115,7 +115,8 @@
 \vspace{-5pt}
 
 \begin{center}
-    \textbf{\Huge \scshape Khushit Shah} \\ \vspace{8pt}
+    \textbf{\Huge \scshape Khushit Shah} \\[2pt]
+    {\large Systems Software Engineer} \\[5pt]
     \small 
     \faIcon{github}
     \href{https://github.com/khushit-shah}{\underline{khushit-shah}} $  $
@@ -123,39 +124,14 @@
     \faIcon{linkedin}
     \href{https://www.linkedin.com/in/khushit-shah/}{\underline{khushit-shah}} $  $
     \small 
-    \faIcon{stack-overflow}  
-    \href{https://stackoverflow.com/users/8187731/khushit-shah}{\underline{khushit-shah}} $ $
     \faIcon{envelope}
-    \href{mailto:khushits@iisc.ac.in}
-    {\underline{khushits@iisc.ac.in}}, $ $ 
+    \href{mailto:ping@khushitshah.com}{\underline{ping@khushitshah.com}}, $ $
     \href{mailto:khushitshah77@gmail.com}
     {\underline{khushitshah77@gmail.com}} $ $
     \faIcon{mobile}
     {\underline{+91 9016627807}} $ $ 
 
 \end{center}
-
-% -------------------- EDUCATION --------------------
-\section{Education}
-  \resumeSubHeadingListStart
-  
-    \resumeSubheading
-      {Indian Institute of Science}{June 2025}
-      {M. Tech., Computer Science and Automation} {GPA: 9/10}
-      \resumeItemListStart
-            \resumeItem{\textbf{Relevant Courses}: High-Performance Computer Architecture (10/10), Compiler Design (10/10), Graphics and Visualization (10/10), Computer Security (10/10),
-            Program Analysis and Verification (10/10), Design and Analysis of Algorithms (9/10), Operating Systems (8/10)}
-          \resumeItemListEnd
-
-    \resumeSubheading
-      {Dharmsinh Desai University}{April 2023}
-      {B. Tech., Information Technology} {GPA: 9.2/10}
-      
-    % \resumeSubheading
-      % {Gujarat Technological University} {May 2020}
-      % {Diploma, Computer Engineering} {GPA: 10/10}
-
-  \resumeSubHeadingListEnd
 
 % -------------------- SKILLS --------------------
 %\section{Skills}
@@ -198,16 +174,23 @@
 
 \resumeSubHeadingListEnd
 
-\section{Projects/Publications}
+\section{Publications and Talks}
 \resumeSubHeadingListStart
 \resumeProjectHeading
-{\textbf{Optimizing GPU memory over-subscription} $|$ \footnotesize\emph{\textbf{C/C++, Linux Driver, eBPF, NVIDIA GPUs, Git}}}{Nov 2024 - June 2025}
+{\href{https://doi.org/10.1109/ISCA66397.2026.00108}{\underline{Observability-Aided GPU Memory Oversubscription}} (2\textsuperscript{nd} author)}{ISCA 2026}
+\resumeProjectHeading
+{\href{https://pretalx.com/kvm-forum-2026/talk/ATSSVN/}{\underline{QEMU/KVM: Live migration across heterogeneous hosts on ARM64}}}{KVM Forum 2026}
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\parbox[t]{0.73\textwidth}{\raggedright\textbf{Optimizing GPU memory over-subscription} $|$ {\footnotesize\emph{\textbf{C/C++, Linux Driver, eBPF, NVIDIA GPUs, Git}}}}}{Nov 2024 - June 2025}
 \resumeItemListStart
     % \resumeItem{Conducted at \textbf{Computer Systems Lab, IISc} under Prof. Arkaprava Basu.}
     \resumeItem{Improved visibility into NVIDIA GPU memory access patterns using advanced monitoring techniques.}
     \resumeItem{Modified NVIDIA GPU driver to enable dynamic and customizable eviction policy selection.}
     \resumeItem{Optimized eviction count and execution time for certain applications, achieving over \textbf{50\%} improvement.}
-    \resumeItem{\textbf{Publication: ISCA 2026 (2\textsuperscript{nd} author)}, \href{https://drive.google.com/file/d/1HoUE_EOlGEC6pftPqabvU2L5ShpClVFo/view?usp=sharing}{\textbf{\underline{Paper link}.}}}
 \resumeItemListEnd
        
 \resumeProjectHeading
@@ -252,13 +235,32 @@
 
 % -------------------- EXPERIENCE --------------------
 
-\section{Awards \& Achievements }          
-    \resumeItemListStart
-        \resumeItem{\textbf{AIR 11 out of 75,000+ candidates in GATE CS 2023.}}
-        \resumeItem{\textbf{Top 3 in M.Tech (CSA), IISc (Class Strength: 75+).}}
-        \resumeItem{\textbf{Gold Medalist in B.Tech (Top 1 out of 150 students).}}
-    \resumeItemListEnd
+% -------------------- EDUCATION --------------------
+\section{Education \& Achievements}
+  \resumeSubHeadingListStart
 
+    \resumeSubheading
+      {Indian Institute of Science}{June 2025}
+      {M. Tech., Computer Science and Automation} {GPA: 9/10}
+      \resumeItemListStart
+            \resumeItem{\textbf{Relevant Courses}: High-Performance Computer Architecture (10/10), Compiler Design (10/10), Graphics and Visualization (10/10), Computer Security (10/10),
+            Program Analysis and Verification (10/10), Design and Analysis of Algorithms (9/10), Operating Systems (8/10)}
+            \resumeItem{\textbf{Top 3 in M.Tech (CSA), IISc (Class Strength: 75+).}}
+          \resumeItemListEnd
+
+    \resumeSubheading
+      {Dharmsinh Desai University}{April 2023}
+      {B. Tech., Information Technology} {GPA: 9.2/10}
+      \resumeItemListStart
+        \resumeItem{\textbf{Gold Medalist in B.Tech (Top 1 out of 150 students).}}
+        \resumeItem{\textbf{AIR 11 out of 75,000+ candidates in GATE CS 2023.}}
+      \resumeItemListEnd
+
+    % \resumeSubheading
+      % {Gujarat Technological University} {May 2020}
+      % {Diploma, Computer Engineering} {GPA: 10/10}
+
+  \resumeSubHeadingListEnd
 
 \end{document}
 
